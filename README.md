@@ -4,8 +4,24 @@ A full-stack developer portfolio with its own **custom-built CMS**. The portfoli
 
 **Live demo:** https://apexcms-portfolio.vercel.app
 
-<!-- Add a screenshot: create docs/screenshot.png, then uncomment the next line -->
-<!-- ![Portfolio screenshot](docs/screenshot.png) -->
+## Screenshots
+
+### Portfolio Site
+Public site that reads all of its content from the CMS API.
+
+![Portfolio Site](screenshots/dashboard.jpg)
+
+### CMS Admin Panel
+Create, edit and publish projects, posts and more, with draft and published status.
+
+![CMS Admin Panel](screenshots/feature.jpg)
+
+### Protected API
+Admin endpoints reject requests that don't carry a valid JWT.
+
+![Protected API](screenshots/protected-api.png)
+
+---
 
 ## Features
 
@@ -42,7 +58,7 @@ Spring Boot API  (Render, Docker)
   Spring Security + JWT filter
         |
         v
-PostgreSQL  (Supabase)
+PostgreSQL  (Neon)
 ```
 
 ## Tech stack
@@ -52,7 +68,7 @@ PostgreSQL  (Supabase)
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS 4, lucide-react |
 | Backend | Java 21, Spring Boot 3.3, Spring Web, Spring Security, Spring Data JPA (Hibernate), Bean Validation |
 | Auth | JWT (jjwt), BCrypt |
-| Database | PostgreSQL (Supabase) |
+| Database | PostgreSQL (Neon) |
 | API docs | springdoc-openapi (Swagger UI) |
 | DevOps | Docker, Render (backend), Vercel (frontend) |
 
@@ -103,7 +119,7 @@ Full interactive docs: `/swagger-ui.html` on the running backend.
 
 ### 1. Backend
 
-Run it against any PostgreSQL database (a local install, Docker, or a free Supabase project). Set these environment variables first:
+Run it against any PostgreSQL database (a local install, Docker, or a free Neon project). Set these environment variables first:
 
 | Variable | Purpose |
 |---|---|
@@ -138,7 +154,7 @@ Open http://localhost:3000/#admin. If no admin exists yet, the login window show
 ### Optional: Docker
 
 ```bash
-cp .env.example .env     # set DB_PASSWORD and JWT_SECRET
+# create a .env file next to docker-compose.yml containing DB_PASSWORD=... and JWT_SECRET=... (32+ characters)
 docker compose up --build
 ```
 
@@ -148,7 +164,7 @@ This starts the backend with its own PostgreSQL container. The database starts e
 
 - **Backend (Render):** Docker runtime, root directory `backend`. Set `CM_PASSWORD`, `JWT_SECRET` and `CORS_ORIGINS` (the frontend URL, no trailing slash). The app reads Render's `PORT` automatically.
 - **Frontend (Vercel):** root directory `frontend`, with `VITE_API_BASE_URL` set to the backend URL ending in `/api`.
-- **Database (Supabase):** use the pooler connection and enable row-level security on the tables so Supabase's public API cannot read them. The backend connects directly as the database owner and is unaffected.
+- **Database (Neon):** set `DB_URL` to your Neon JDBC URL (with `?sslmode=require`), plus `DB_USERNAME`. The first request after idle can be slow while Neon wakes from scale-to-zero.
 
 ## Security notes
 
